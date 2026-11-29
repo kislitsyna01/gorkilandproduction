@@ -16,13 +16,15 @@ const logo = (root, dark = false) => `<img src="${root}assets/logo-${dark ? 'dar
 const photoSizes = {
   'hero-laser': [1600, 829], shop: [960, 417], 'lathe-work': [960, 477], series: [960, 735],
   milling: [960, 449], welding: [960, 461], laser: [800, 568], lathe: [800, 488],
-  engineering: [800, 477], flanges: [800, 408], cnc: [800, 953],
+  engineering: [800, 477], flanges: [800, 408], cnc: [800, 953], 'park-canopy': [1440, 810],
+  'engineering-review': [1440, 836],
 };
 
 function photo(root, image, alt, { sizes = '(max-width: 680px) 100vw, 50vw', eager = false, className = '' } = {}) {
   const [w, h] = photoSizes[image];
   const widths = image === 'hero-laser' ? [480, 800, 1200, 1600] : [480, w];
   if (['laser', 'lathe', 'milling', 'welding'].includes(image)) widths.unshift(320);
+  if (['park-canopy', 'engineering-review'].includes(image)) widths.splice(1, 0, 960);
   const path = `${root}assets/${image}`;
   return `<img class="photo ${className}" src="${path}-${widths[1]}.webp"
     srcset="${widths.map((width) => `${path}-${width}.webp ${width}w`).join(', ')}" sizes="${sizes}"
@@ -58,22 +60,22 @@ function footer(root) {
 }
 
 const checklist = `<ul class="checks">
-  <li>Чертёж, 3D-модель или описание задачи</li>
-  <li>Количество, материал и размеры</li>
-  <li>Требования к точности и отделке</li>
+  <li>Что хотите создать и где это будет использоваться</li>
+  <li>Эскиз, фото площадки, чертёж или 3D-модель, если есть</li>
+  <li>Размеры, количество и пожелания к материалам и отделке</li>
 </ul>`;
 
 function contactBlock(root, standalone = false) {
   const heading = standalone ? 'h1' : 'h2';
   return `<section class="contact-band ${standalone ? 'contact-page' : ''}" aria-labelledby="quote">
     <div class="shell contact-inner"${standalone ? '' : ' data-reveal'}>
-      <div><${heading} id="quote">Отправить чертёж<br><span>на расчёт</span></${heading}>
-        <p>Приложите чертёж или 3D-модель к письму. Если документации пока нет, опишите изделие и его назначение.</p>
+      <div><${heading} id="quote">Обсудим проект?</${heading}>
+        <p>Расскажите, что хотите создать — парковый объект, элемент площадки или отдельное изделие. Можем разработать проект с нуля или оценить изготовление по готовому чертежу или 3D-модели.</p>
         <div class="contact-actions">${link(mailLink, 'Написать на почту', 'button button-primary', true)}
           <div class="contact-links"><a href="${phoneLink}">${phone}</a><a href="${mailLink}">${email}</a></div>
         </div>
       </div>
-      <div class="contact-checks"><h2>Что указать в письме</h2>${checklist}<p>Добавьте имя, компанию и телефон, чтобы мы могли уточнить детали.</p></div>
+      <div class="contact-checks"><h2>Что указать в письме</h2>${checklist}<p>Оставьте имя и удобный способ связи, чтобы мы могли уточнить детали.</p></div>
     </div>
   </section>`;
 }
@@ -127,19 +129,32 @@ function home(root) {
   </section>
   <section class="shell section home-feature product-feature" id="products">
     <div class="feature-copy" data-reveal><h2>Что производим</h2>
-      <p>Корпусные детали, валы, втулки, фланцы, оснастка, листовые и крупногабаритные изделия. Изготавливаем единичные детали и серийные партии.</p>
-      ${link(root + 'products/', 'Типовые изделия')}
+      <p>Изготавливаем малые архитектурные формы, навесы, защитные конструкции, металлические элементы для детских и спортивных площадок, парков и аттракционов.</p>
+      <p>Выпускаем корпусные детали, валы, втулки, фланцы, оснастку, листовые и крупногабаритные изделия — от единичных деталей до серийных партий.</p>
+      ${link(root + 'products/', 'Изделия')}
     </div>
-    ${photo(root, 'flanges', 'Металлические фланцы из презентации производства', { className: 'feature-photo' })}
+    <figure>
+      ${photo(root, 'park-canopy', 'Стальной навес с реечным потолком и скамьёй в парке', { className: 'feature-photo' })}
+      <figcaption>Визуализация паркового навеса</figcaption>
+    </figure>
   </section>
   <section class="feature-band process-band" id="production">
     <div class="shell section home-feature reverse">
-      ${photo(root, 'shop', 'Сборка крупной металлоконструкции на производственной площадке', { className: 'feature-photo' })}
+      ${photo(root, 'engineering-review', 'Конструкторы обсуждают 3D-модель детали на экране', { className: 'feature-photo' })}
       <div class="feature-copy" data-reveal><h2>От чертежа до сборки</h2>
         <p>Работаем с готовой документацией и 3D-моделями. Если чертёж нужно разработать или адаптировать, конструкторское бюро согласует решение с цехом.</p>
         ${link(root + 'production/', 'Как выполняется заказ')}
       </div>
     </div>
+  </section>
+  <section class="shell section design-services" id="design-services" aria-labelledby="design-services-heading">
+    <h2 id="design-services-heading" data-reveal>Разработаем проект для вашей задачи</h2>
+    <ol class="design-services-list" role="list">
+      <li><span class="design-service-number" aria-hidden="true">01</span><h3>Архитектура</h3><p>Разрабатываем концепцию территории, схему размещения объектов и архитектурный облик площадки.</p></li>
+      <li><span class="design-service-number" aria-hidden="true">02</span><h3>Дизайн</h3><p>Подбираем формы, цвета и отделку. Прорабатываем тематику и оформление с учётом характера пространства.</p></li>
+      <li><span class="design-service-number" aria-hidden="true">03</span><h3>Инжиниринг</h3><p>Прорабатываем конструктивную схему, материалы, соединения и крепления с учётом оборудования и условий площадки.</p></li>
+      <li><span class="design-service-number" aria-hidden="true">04</span><h3>Визуализация</h3><p>Готовим 3D-модели и изображения для согласования — от общего вида территории до деталей объекта.</p></li>
+    </ol>
   </section>
   ${contactBlock(root)}`;
 }

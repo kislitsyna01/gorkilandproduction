@@ -92,9 +92,17 @@ h2 { font-size: clamp(32px, 4.15vw, 61px); line-height: 1.04; letter-spacing: -.
 .home-feature { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 6%; padding-top: 0; }
 .home-feature.reverse { grid-template-columns: 1.1fr 1fr; }
 .feature-copy p { margin-block: 20px 12px; font-size: clamp(17px, 1.45vw, 22px); }
+.feature-copy p + p { margin-top: 12px; }
 .feature-photo { aspect-ratio: 1.73; }
 .feature-band { background: var(--paper); border-block: 1px solid var(--line); }
 .feature-band .home-feature, .product-feature { padding-top: var(--section); }
+.product-feature .feature-photo { transform: scaleX(-1); }
+.design-services { border-top: 1px solid var(--line); }
+.design-services-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(18px, 2.8vw, 44px); list-style: none; padding: 0; margin-top: clamp(24px, 4vw, 52px); }
+.design-services-list li { border-top: 1px solid var(--line); padding-top: 18px; }
+.design-service-number { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.design-services-list h3 { font-size: clamp(21px, 2.4vw, 35px); letter-spacing: -.045em; line-height: 1.08; }
+.design-services-list p { margin-top: 10px; font-size: clamp(15px, 1.25vw, 18px); }
 .process-band { background: var(--ink); color: var(--paper); border-block: 1px solid #ffffff29; }
 .process-band :focus-visible { outline-color: white; }
 .home-page .contact-band { border-top: 1px solid #ffffff29; }
@@ -225,6 +233,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height:
   .header-nav a:focus-visible { outline-offset: -3px; }
 }
 @media (max-width: 850px) {
+  .design-services-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
   .technical-head, .technical-row { gap: 0 14px; }
   .technical-row > div { padding-left: 11px; }
@@ -280,6 +289,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height:
   .footer nav { grid-row: 2; grid-column: 1/-1; justify-content: flex-start; }
 }
 @media (max-width: 430px) {
+  .design-services-list { grid-template-columns: 1fr; }
   .header-inner { gap: 0 6px; }
   .header-inner .brand { width: 112px; }
   .header-quote { font-size: 11px; min-height: 44px; padding: 7px; gap: 3px; white-space: nowrap; }
