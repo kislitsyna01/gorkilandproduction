@@ -142,7 +142,7 @@ function home(root) {
     <div class="shell section home-feature reverse">
       ${photo(root, 'engineering-review', 'Конструкторы обсуждают 3D-модель детали на экране', { className: 'feature-photo' })}
       <div class="feature-copy" data-reveal><h2>От чертежа до сборки</h2>
-        <p>Работаем с готовой документацией и 3D-моделями. Если чертёж нужно разработать или адаптировать, конструкторское бюро согласует решение с цехом.</p>
+        <p>Работаем с готовой документацией и 3D-моделями.<br>Если чертёж нужно разработать или адаптировать, конструкторское бюро согласует решение с цехом.</p>
         ${link(root + 'production/', 'Как выполняется заказ')}
       </div>
     </div>
@@ -242,10 +242,21 @@ const pages = [
   ['contacts', 'Контакты и расчёт заказа', 'Куда отправить чертёж или 3D-модель на расчёт металлообработки. Телефон и электронная почта ГоркиLand.', contactsPage],
 ];
 
+const hangingWords = /(?<![\p{L}\p{N}-])(а|и|но|да|или|либо|если|чтобы|что|как|когда|пока|хотя|зато|однако|словно|будто|поскольку|поэтому|чем|где|в|во|на|к|ко|с|со|у|о|об|обо|от|до|по|за|из|под|над|при|для|без|про|через|между|перед|после|около|не|ни)[ \t]+(?=[«„“"(]?[\p{L}\p{N}])/giu;
+
+function preventHangingWords(html) {
+  // Format the text fragments of the generated body without changing tags or attributes.
+  return html.replace(/<(?:[^"'<>]|"[^"]*"|'[^']*')*>|[^<]+/g, fragment =>
+    fragment.startsWith('<') ? fragment : fragment.replace(hangingWords, '$1&nbsp;'));
+}
+
 function render(slug, name, description, content) {
   const root = slug ? '../' : './';
   const url = new URL(slug ? slug + '/' : './', origin);
   const title = `${name} — ГоркиLand`;
+  const body = `${header(slug, root)}
+<main id="main" tabindex="-1">${content(root)}</main>
+${footer(root)}`;
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -267,9 +278,7 @@ function render(slug, name, description, content) {
   <script src="${root}site.js" defer></script>
 </head>
 <body${slug ? '' : ' class="home-page"'}>
-${header(slug, root)}
-<main id="main" tabindex="-1">${content(root)}</main>
-${footer(root)}
+${preventHangingWords(body)}
 </body>
 </html>`;
 }
