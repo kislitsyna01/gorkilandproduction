@@ -104,9 +104,9 @@ function home(root) {
   </section>
   <div class="proof-band">
     <ul class="shell proof" aria-label="Направления работы">
-      <li>${link('#design-services', 'Проектирование и дизайн')}</li>
       <li>${link('#products', 'Парковые конструкции и МАФ')}</li>
       <li>${link('#production', 'От чертежа до сборки')}</li>
+      <li>${link('#design-services', 'Проектирование и дизайн')}</li>
     </ul>
   </div>
   <section class="shell section" id="services">
