@@ -103,10 +103,10 @@ function home(root) {
     <p class="hero-caption">Лазерная резка листового металла</p>
   </section>
   <div class="proof-band">
-    <ul class="shell proof" aria-label="Возможности производства">
-      <li>${link('#equipment', 'Собственный станочный парк')}</li>
-      <li>${link(root + 'production/#bureau', 'Конструкторское бюро')}</li>
-      <li>${link('#products', 'От одной детали до серии')}</li>
+    <ul class="shell proof" aria-label="Направления работы">
+      <li>${link('#design-services', 'Проектирование и дизайн')}</li>
+      <li>${link('#products', 'Парковые конструкции и МАФ')}</li>
+      <li>${link('#production', 'От чертежа до сборки')}</li>
     </ul>
   </div>
   <section class="shell section" id="services">
