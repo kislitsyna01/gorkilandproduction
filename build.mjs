@@ -11,10 +11,7 @@ const arrow = (diagonal = false) => diagonal
 const link = (url, label, style = 'text-link', diagonal = false) => `<a class="${style}" href="${url}">${label}${arrow(diagonal)}</a>`;
 const primary = 'Отправить чертёж на расчёт';
 const nav = [['services', 'Услуги'], ['equipment', 'Оборудование'], ['products', 'Изделия'], ['production', 'Производство']];
-const mapUrl = 'https://yandex.ru/maps/org/gorki_lend/227671742217/';
-const mapWidget = 'https://yandex.ru/map-widget/v1/?oid=227671742217&amp;ol=biz&amp;z=16';
-const directions = 'https://yandex.ru/maps/?rtext=~55.918509%2C36.812987&amp;rtt=auto';
-const logo = (root, dark = false) => `<img src="${root}assets/logo-${dark ? 'dark' : 'light'}.svg" width="360" height="89" alt="ГоркиLand — главная">`;
+const logo = (root, dark = false) => `<img src="${root}assets/logo-${dark ? 'dark' : 'light'}.svg" width="540" height="120" alt="Главная страница ГоркиLand">`;
 
 const photoSizes = {
   'hero-laser': [1600, 829], shop: [960, 417], 'lathe-work': [960, 477], series: [960, 735],
@@ -34,8 +31,8 @@ function photo(root, image, alt, { sizes = '(max-width: 680px) 100vw, 50vw', eag
 
 function header(page, root) {
   const menu = nav.map(([slug, label]) => `<a href="${page ? root + slug + '/' : '#' + slug}"${page === slug ? ' aria-current="page"' : ''}>${label}</a>`);
-  const location = `<a href="${!page || page === 'contacts' ? '#location' : root + '#location'}">Контакты</a>`;
-  const quote = page ? root + 'contacts/' : '#quote';
+  const contacts = `<a href="${root}contacts/"${page === 'contacts' ? ' aria-current="page"' : ''}>Контакты</a>`;
+  const quote = page && page !== 'contacts' ? root + 'contacts/' : '#quote';
   return `<a class="skip" href="#main">К содержанию</a>
 <header class="site-header">
   <div class="shell header-inner">
@@ -43,9 +40,9 @@ function header(page, root) {
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" hidden>Меню <span aria-hidden="true"></span></button>
     <nav class="header-nav" id="nav" aria-label="Основная навигация">
       <div class="nav-group nav-leading">${menu.slice(0, 3).join('')}</div>
-      <div class="nav-group nav-trailing">${menu[3]}${location}</div>
+      <div class="nav-group nav-trailing">${menu[3]}${contacts}</div>
     </nav>
-    <a class="button button-outline header-quote" href="${quote}"${page === 'contacts' ? ' aria-current="page"' : ''}>Рассчитать заказ${arrow(true)}</a>
+    <a class="button button-outline header-quote" href="${quote}">Рассчитать заказ${arrow(true)}</a>
   </div>
 </header>`;
 }
@@ -53,7 +50,7 @@ function header(page, root) {
 function footer(root) {
   return `<footer class="footer">
   <div class="shell footer-inner">
-    <a class="brand" href="${root}">${logo(root, true)}</a>
+    <a class="brand" href="${root}">${logo(root)}</a>
     <nav aria-label="Навигация в подвале">${[...nav, ['contacts', 'Контакты']].map(([slug, label]) => `<a href="${root}${slug}/">${label}</a>`).join('')}</nav>
     <a href="https://gorkiland.ru/">gorkiland.ru${arrow(true)}</a>
   </div>
@@ -85,26 +82,11 @@ function pageTop(title, description, links = '') {
   return `<section class="page-top ${links ? 'three-col' : ''}"><h1>${title}</h1><p>${description}</p>${links}</section>`;
 }
 
-function locationBlock() {
-  return `<section class="location" id="location" aria-labelledby="location-heading">
-    <div class="shell section location-inner">
-      <div class="location-copy" data-reveal>
-        <h2 id="location-heading">Где мы находимся</h2>
-        <address>Московская область, г. Истра,<br>Красная Горка, ул. Заводская, 14</address>
-        ${link(directions, 'Построить маршрут', 'button button-primary', true)}
-        ${link(mapUrl, 'Открыть в Яндекс Картах', 'text-link', true)}
-      </div>
-      <iframe class="location-map" title="ГоркиLand на Яндекс Картах, Заводская улица, 14"
-        src="${mapWidget}" width="960" height="480" loading="lazy" allowfullscreen></iframe>
-    </div>
-  </section>`;
-}
-
 function home(root) {
   return `<section class="hero">
     <div class="hero-copy">
-      <h1>Комплексная<br>металлообработка</h1>
-      <p>От чертежа до готового изделия на одной площадке.</p>
+      <h1>От чертежа<br>до паркового объекта</h1>
+      <p>Металлоконструкции для парков, аттракционов, детских и спортивных площадок — от отдельных изделий до комплексных решений</p>
       <div class="hero-actions">
         ${link('#quote', primary, 'button button-primary')}
         ${link('#services', 'Смотреть услуги', 'button button-ghost')}
@@ -159,8 +141,7 @@ function home(root) {
       </div>
     </div>
   </section>
-  ${contactBlock(root)}
-  ${locationBlock()}`;
+  ${contactBlock(root)}`;
 }
 
 function servicesPage(root) {
@@ -211,7 +192,7 @@ function productsPage(root) {
 
 function productionPage(root) {
   return `<div class="shell section interior">
-    <h1>От чертежа до <span class="accent">сборки</span></h1>
+    <h1>От чертежа до сборки</h1>
     <div class="process-layout">
       ${photo(root, 'shop', 'Производственный участок и крупногабаритная рама', { eager: true })}
       <ol class="stages">${stages.map((stage, i) => `<li><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h2>${stage.name}</h2><p>${stage.text}</p></div></li>`).join('')}</ol>
@@ -234,7 +215,7 @@ function contactsPage(root) {
   return `${contactBlock(root, true)}<section class="shell section contact-extra">
     <h2>Обсудить задачу по телефону</h2><p>Позвоните, если нужно уточнить возможности производства или понять, какие данные подготовить для расчёта.</p>
     <a class="large-link" href="${phoneLink}">${phone} ${arrow(true)}</a>
-  </section>${locationBlock()}`;
+  </section>`;
 }
 
 const pages = [
